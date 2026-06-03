@@ -2,6 +2,10 @@
 
 一个简单好用的无人机管理后台，支持添加、编辑、删除、查询和状态筛选。
 
+## Vercel 在线版
+
+[https://drones-web-vert.vercel.app](https://drones-web-vert.vercel.app)
+
 ## 功能
 
 - 📋 无人机列表（名称、型号、状态、电量、高度、速度）
@@ -9,34 +13,22 @@
 - ➕ 添加新无人机
 - ✏️ 编辑无人机信息
 - 🗑️ 删除无人机
-- 📊 顶部统计卡片（总计、飞行中、充电中、待命）
-- 🌙 深色主题美观界面
-- ⚡ 自动刷新（每10秒）
+- 📊 顶部统计卡片
+- 🌙 深色主题
+- ⚡ 自动刷新
 
-## 部署
-
-### Railway 一键部署
-
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/template/your-template)
-
-或手动部署：
+## 本地运行
 
 ```bash
-git clone <你的仓库>
-cd drones-web
-npm install
-npm start
-```
-
-### 本地运行
-
-```bash
-cd drones-web
 npm install
 npm start
 ```
 
 打开 http://localhost:3000
+
+## 部署到 Vercel
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/1recruit/drones-web)
 
 ## API
 
@@ -51,6 +43,5 @@ npm start
 ## 技术栈
 
 - Node.js + Express
-- JSON 文件存储（零依赖）
-- 纯前端：原生 JS + CSS（深色主题）
-- 适配 Railway / Render / Fly.io / Docker
+- Vercel Serverless Functions
+- 纯前端：原生 JS + CSS 深色主题

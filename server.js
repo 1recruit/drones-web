@@ -1,27 +1,9 @@
-const express = require('express');
-const path = require('path');
-const db = require('./db');
-const apiRouter = require('./routes/api');
+// 本地开发模式入口
+// Vercel 部署使用 api/index.js 作为 Serverless Function
 
-const app = express();
+const app = require('./api/index');
 const PORT = process.env.PORT || 3000;
 
-// Middleware
-app.use(express.json());
-
-// Static files
-app.use(express.static(path.join(__dirname, 'public')));
-
-// API
-app.use('/api/drones', apiRouter);
-
-// SPA fallback
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
-});
-
-// Start
-db.seedIfEmpty();
 app.listen(PORT, () => {
   console.log(`
   ┌──────────────────────────────────────┐
