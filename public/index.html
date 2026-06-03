@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🛸 无人机控制中心</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>
+  <h1><span class="icon">🛸</span> 无人机控制中心</h1>
+  <div class="header-actions">
+    <button class="btn btn-primary" onclick="openModal()">➕ <span>添加无人机</span></button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat-card"><div class="label">总计</div><div class="value" id="stat-total">-</div></div>
+    <div class="stat-card"><div class="label">飞行中</div><div class="value flying" id="stat-flying">-</div></div>
+    <div class="stat-card"><div class="label">充电中</div><div class="value charging" id="stat-charging">-</div></div>
+    <div class="stat-card"><div class="label">待命中</div><div class="value idle" id="stat-idle">-</div></div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters">
+    <div class="filter-group">
+      <label>状态筛选</label>
+      <select id="filter-status" onchange="loadData()">
+        <option value="">全部状态</option>
+        <option value="idle">待命</option>
+        <option value="flying">飞行中</option>
+        <option value="charging">充电中</option>
+        <option value="maintenance">维护中</option>
+        <option value="offline">离线</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>搜索</label>
+      <input type="text" id="filter-search" placeholder="名称 / 备注..." oninput="loadData()">
+    </div>
+    <button class="btn btn-outline" onclick="resetFilters()">🔄 重置</button>
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>名称</th>
+          <th>型号</th>
+          <th>状态</th>
+          <th>电量</th>
+          <th>高度</th>
+          <th>速度</th>
+          <th>最近飞行</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody id="drone-tbody">
+        <tr><td colspan="8" style="text-align:center;padding:40px;color:var(--text2);">加载中...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Add/Edit Modal -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <h2 id="modal-title">添加无人机</h2>
+    <form id="drone-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group" style="flex:2">
+          <label>名称 *</label>
+          <input type="text" id="form-name" placeholder="如：天际-1号" required>
+        </div>
+        <div class="form-group" style="flex:3">
+          <label>型号 *</label>
+          <input type="text" id="form-model" placeholder="如：DJI Mavic 3 Pro" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>状态</label>
+          <select id="form-status">
+            <option value="idle">待命</option>
+            <option value="flying">飞行中</option>
+            <option value="charging">充电中</option>
+            <option value="maintenance">维护中</option>
+            <option value="offline">离线</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>电量 (%)</label>
+          <input type="number" id="form-battery" min="0" max="100" value="100">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>高度 (m)</label>
+          <input type="number" id="form-altitude" step="0.1" value="0">
+        </div>
+        <div class="form-group">
+          <label>速度 (m/s)</label>
+          <input type="number" id="form-speed" step="0.1" value="0">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>纬度</label>
+          <input type="number" id="form-lat" step="0.0001" value="0">
+        </div>
+        <div class="form-group">
+          <label>经度</label>
+          <input type="number" id="form-lng" step="0.0001" value="0">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>最近飞行时间</label>
+        <input type="text" id="form-last-flight" placeholder="如：2026-06-03 16:20">
+      </div>
+      <div class="form-group">
+        <label>备注</label>
+        <textarea id="form-notes" placeholder="其他信息..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" onclick="closeModal()">取消</button>
+        <button type="submit" class="btn btn-primary">💾 保存</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Delete Confirm Modal -->
+<div class="modal-overlay" id="delete-overlay">
+  <div class="modal" style="width:360px;">
+    <h2>确认删除</h2>
+    <p style="margin-bottom:16px;color:var(--text2);">
+      确定要删除无人机 <strong id="delete-name"></strong> 吗？此操作不可撤销。
+    </p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeDelete()">取消</button>
+      <button class="btn btn-danger" onclick="doDelete()">🗑️ 删除</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
